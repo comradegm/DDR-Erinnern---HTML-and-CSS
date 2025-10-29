@@ -1,0 +1,306 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: url("https://static.dw.com/image/50681895_1006.jpg") no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+    padding: 20px;
+}
+
+
+header {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background: #a80000;
+    border-bottom: 3px solid #ffcc00;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.7);
+}
+
+header .logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: white;
+}
+
+header img {
+    margin-right: 15px;
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(0,0,0,0.8);
+}
+
+.logo-texto h1 {
+    font-size: 28px;
+    color: #fff;
+    text-shadow: 2px 2px 5px #000;
+}
+
+.logo-texto h2 {
+    font-size: 16px;
+    color: #fff;
+    text-shadow: 2px 2px 5px #000;
+}
+
+
+nav#menu {
+    display: flex;
+    justify-content: center;
+    background: #cc0000;
+    padding: 10px 0;
+    border-bottom: 2px solid #ffcc00;
+}
+
+nav#menu li {
+    list-style: none;
+    margin: 0 15px;
+}
+
+nav#menu a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+    font-size: 15px;
+    padding: 6px 10px;
+    transition: 0.3s;
+    text-shadow: 2px 2px 4px black;
+}
+
+nav#menu a:hover {
+    background: #ffcc00;
+    color: black;
+    border-radius: 5px;
+}
+
+
+main {
+    background: rgba(0,0,0,0.7);
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+main h2 {
+    color: #ffcc00;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 5px black;
+}
+
+main h3 {
+    color: #fff;
+    margin: 15px 0 10px;
+    text-shadow: 1px 1px 4px black;
+}
+
+main p {
+    margin-bottom: 15px;
+    text-align: justify;
+}
+main img {
+    max-width: 100%;
+    margin: 15px 0;
+    border: 3px solid #ffcc00;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.8);
+    transition: transform 0.3s;
+    background-color: white;
+}
+main img:hover {
+    transform: scale(1.03);
+}
+
+
+
+a {
+    color: #ffcc00;   
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+
+a:hover {
+    color: white;     
+    text-shadow: 0 0 6px #ffcc00; 
+}
+
+
+.img img:hover {
+    transform: scale(1.05);
+}
+
+.copa {
+    width: 70%;
+    margin: 25px auto; 
+    border-collapse: collapse;
+    margin-top: 25px;
+    font-size: 16px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.65);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(255, 204, 0, 0.3);
+    backdrop-filter: blur(6px);
+}
+
+
+.copa thead td {
+    background: linear-gradient(90deg, #a80000, #cc0000);
+    color: #ffcc00;
+    font-weight: bold;
+    font-size: 18px;
+    padding: 12px;
+    text-shadow: 1px 1px 4px black;
+    border-bottom: 3px solid #ffcc00;
+}
+
+
+.copa tbody tr:first-child {
+    background: rgba(255, 204, 0, 0.1);
+    font-weight: bold;
+    color: #ffcc00;
+    text-shadow: 1px 1px 3px black;
+}
+
+
+.copa tbody tr {
+    transition: background 0.3s, transform 0.2s;
+}
+
+.copa tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.copa tbody tr:nth-child(odd) {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+
+.copa tbody tr:hover {
+    background: rgba(255, 204, 0, 0.15);
+    transform: scale(1.01);
+}
+
+
+.copa td {
+    padding: 10px 8px;
+    border: 1px solid rgba(255, 204, 0, 0.4);
+}
+
+
+.copa td img {
+    vertical-align: middle;
+    margin-right: 8px;
+    border-radius: 20%;
+    border: 2px solid #ffcc00;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.7);
+    transition: transform 0.3s;
+}
+
+.copa td img:hover {
+    transform: scale(1.15);
+}
+
+
+.copa td:first-child {
+    text-align: left;
+    padding-left: 15px;
+    font-weight: bold;
+    color: #fff;
+}
+
+
+.copa tbody tr:nth-child(2) {
+    background: rgba(255, 204, 0, 0.15);
+    font-weight: bold;
+    color: #ffcc00;
+    box-shadow: inset 0 0 10px rgba(255, 204, 0, 0.3);
+}
+.copa tr.eliminado {
+    background: rgba(168, 0, 0, 0.6) !important;
+    color: #fff;
+    font-weight: bold;
+    text-shadow: 1px 1px 4px black;
+}
+
+.copa tr.eliminado:hover {
+    transform: scale(1.01);
+    transition: 0.3s;
+}
+
+.placar-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 25px auto;
+    width: 80%;
+}
+
+.placar {
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid #ffcc00;
+    border-radius: 12px;
+    padding: 15px 20px;
+    box-shadow: 0 0 12px rgba(255, 204, 0, 0.3);
+}
+
+.placar .jogo {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border-left: 5px solid #ffcc00;
+    transition: background 0.3s;
+}
+
+.placar .jogo:hover {
+    background: rgba(255, 204, 0, 0.1);
+}
+
+.placar .fase {
+    color: #ffcc00;
+    font-weight: bold;
+    font-size: 14px;
+    text-shadow: 1px 1px 3px black;
+}
+
+.placar p {
+    font-size: 18px;
+    color: #fff;
+    margin: 5px 0;
+    font-weight: bold;
+}
+
+.placar small {
+    font-size: 13px;
+    color: #ccc;
+}
+
+.jogo.destaque {
+    border-left: 5px solid #00ff88;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+}
+
+
+footer {
+    margin-top: 30px;
+    background: #a80000;
+    color: #fff;
+    text-align: center;
+    padding: 12px;
+    border-top: 3px solid #ffcc00;
+    box-shadow: 0 -3px 10px rgba(0,0,0,0.6);
+}

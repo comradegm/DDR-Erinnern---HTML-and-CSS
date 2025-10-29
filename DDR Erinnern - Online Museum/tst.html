@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Scoreboard — Resultados</title>
+<style>
+  :root{
+    --bg:#ffffff; --muted:#6b6b6b; --row:#f8f9fa; --accent:#2b6cb0;
+  }
+  body{
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    margin:20px; background:var(--bg); color:#111;
+  }
+  h1{ font-size:1.25rem; margin-bottom:0.25rem; }
+  .controls{ display:flex; gap:.5rem; align-items:center; margin-bottom:12px; flex-wrap:wrap;}
+  .controls input[type="search"]{
+    padding:6px 10px; border:1px solid #ccc; border-radius:6px; min-width:200px;
+  }
+  .controls button{
+    padding:6px 10px; border-radius:6px; border:1px solid #bcd; background:white; cursor:pointer;
+  }
+
+  .results-table{
+    width:100%; border-collapse:collapse; box-shadow:0 1px 0 rgba(0,0,0,.04);
+    font-size:0.95rem;
+  }
+  .results-table thead th{
+    text-align:left; padding:8px 10px; font-weight:600; border-bottom:2px solid #ddd;
+    background:linear-gradient(#fff,#fbfbfb);
+  }
+  .results-table tbody td{ padding:8px 10px; border-bottom:1px solid #eee; vertical-align:middle; }
+  .results-table tbody tr:nth-child(even){ background:var(--row); }
+  .team{ font-weight:600; }
+  .score{ font-weight:700; margin:0 6px; display:inline-block; min-width:36px; text-align:center; }
+  .winner{ color:var(--accent); }
+  .muted{ color:var(--muted); font-size:.9rem; }
+  .nowrap{ white-space:nowrap; }
+  @media (max-width:720px){
+    .results-table thead th:nth-child(3), .results-table tbody td:nth-child(3){ display:none; } /* hide competition on small */
+    .score{ min-width:28px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Resultados — Campeonato Exemplo</h1>
+
+<div class="controls">
+  <label class="muted nowrap">Filtrar por time:
+    <input id="search" type="search" placeholder="Ex.: Flamengo, Real">
+  </label>
+  <button id="sortDateDesc">Ordenar por data ↓</button>
+  <button id="sortDateAsc">Ordenar por data ↑</button>
+  <span class="muted" style="margin-left:auto">Dados de exemplo — use &lt;time&gt; e atributos data-* no tbody</span>
+</div>
+
+<table class="results-table" id="scoreboard" aria-describedby="table-desc">
+  <caption id="table-desc" style="text-align:left; font-size:.9rem; margin-bottom:6px" hidden>Lista de jogos finalizados com data, competição, mandante, visitante e resultado.</caption>
+  <thead>
+    <tr>
+      <th scope="col">Data</th>
+      <th scope="col">Competição</th>
+      <th scope="col">Mandante</th>
+      <th scope="col">Resultado</th>
+      <th scope="col">Visitante</th>
+      <th scope="col">Local</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- cada <tr> tem data-date (ISO) e data-* para facilitar ordenação/filtragem -->
+    <tr data-date="2025-09-28" data-home="Flamengo" data-away="Vasco">
+      <td><time datetime="2025-09-28">28 set 2025</time></td>
+      <td class="muted">Campeonato Exemplo</td>
+      <td class="team">Flamengo</td>
+      <td class="nowrap"><span class="score winner">3</span> — <span class="score">1</span></td>
+      <td class="team">Vasco</td>
+      <td class="muted">Maracanã</td>
+    </tr>
+
+    <tr data-date="2025-09-20" data-home="Palmeiras" data-away="Corinthians">
+      <td><time datetime="2025-09-20">20 set 2025</time></td>
+      <td class="muted">Campeonato Exemplo</td>
+      <td class="team">Palmeiras</td>
+      <td class="nowrap"><span class="score">0</span> — <span class="score winner">2</span></td>
+      <td class="team">Corinthians</td>
+      <td class="muted">Allianz Parque</td>
+    </tr>
+
+    <tr data-date="2025-08-15" data-home="Real Madrid" data-away="Barcelona">
+      <td><time datetime="2025-08-15">15 ago 2025</time></td>
+      <td class="muted">Amistoso</td>
+      <td class="team">Real Madrid</td>
+      <td class="nowrap"><span class="score">1</span> — <span class="score winner">1</span></td>
+      <td class="team">Barcelona</td>
+      <td class="muted">Santiago Bernabéu</td>
+    </tr>
+
+    <tr data-date="2025-07-01" data-home="Atlético MG" data-away="Cruzeiro">
+      <td><time datetime="2025-07-01">01 jul 2025</time></td>
+      <td class="muted">Copa Exemplo</td>
+      <td class="team">Atlético MG</td>
+      <td class="nowrap"><span class="score winner">4</span> — <span class="score">0</span></td>
+      <td class="team">Cruzeiro</td>
+      <td class="muted">Mineirão</td>
+    </tr>
+    <!-- adicione mais linhas conforme necessário -->
+  </tbody>
+</table>
+
+<script>
+  // Função simples de ordenação do <tbody> por data
+  function sortByDate(desc = true){
+    const tbody = document.querySelector('#scoreboard tbody');
+    const rows = Array.from(tbody.rows);
+    rows.sort((a,b) => {
+      const da = new Date(a.dataset.date), db = new Date(b.dataset.date);
+      return desc ? db - da : da - db;
+    });
+    rows.forEach(r => tbody.appendChild(r));
+  }
+
+  // Filtrar por time (procura em home e away)
+  function filterByTeam(q){
+    q = q.trim().toLowerCase();
+    const rows = document.querySelectorAll('#scoreboard tbody tr');
+    rows.forEach(r => {
+      const home = r.dataset.home.toLowerCase();
+      const away = r.dataset.away.toLowerCase();
+      r.style.display = (!q || home.includes(q) || away.includes(q)) ? '' : 'none';
+    });
+  }
+
+  // Eventos
+  document.getElementById('sortDateDesc').addEventListener('click', () => sortByDate(true));
+  document.getElementById('sortDateAsc').addEventListener('click', () => sortByDate(false));
+  document.getElementById('search').addEventListener('input', (e) => filterByTeam(e.target.value));
+
+  // ordena por data decrescente ao carregar
+  sortByDate(true);
+</script>
+
+</body>
+</html>
